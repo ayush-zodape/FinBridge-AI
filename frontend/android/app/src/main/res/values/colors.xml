@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- FinBridge AI Brand Colors -->
+    <color name="colorPrimary">#3B82F6</color>       <!-- Blue -->
+    <color name="colorPrimaryDark">#2563EB</color>   <!-- Dark Blue -->
+    <color name="colorAccent">#10B981</color>        <!-- Emerald Green -->
+    
+    <!-- Additional colors -->
+    <color name="colorBackground">#F9FAFB</color>    <!-- Light gray background -->
+    <color name="colorSurface">#FFFFFF</color>       <!-- White surface -->
+    <color name="colorTextPrimary">#111827</color>   <!-- Dark text -->
+    <color name="colorTextSecondary">#6B7280</color> <!-- Gray text -->
+    
+    <!-- Status colors -->
+    <color name="colorSuccess">#10B981</color>       <!-- Green -->
+    <color name="colorWarning">#F59E0B</color>       <!-- Amber -->
+    <color name="colorError">#EF4444</color>         <!-- Red -->
+    <color name="colorInfo">#3B82F6</color>          <!-- Blue -->
+    
+    <!-- Splash screen -->
+    <color name="splashBackground">#3B82F6</color>
+</resources>

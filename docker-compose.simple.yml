@@ -1,0 +1,47 @@
+# FinBridge AI - Simple Docker Compose (No SSL - for testing)
+version: '3.8'
+
+services:
+  # Backend API Service
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: finbridge-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - finbridge-data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:///./data/finbridge.db
+      - JWT_SECRET=${JWT_SECRET:-finbridge-production-secret-2024}
+      - CORS_ORIGINS=*
+    networks:
+      - finbridge-network
+
+  # Frontend Web Service  
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        - NEXT_PUBLIC_API_URL=http://${SERVER_IP:-localhost}:8000
+    container_name: finbridge-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    environment:
+      - NODE_ENV=production
+    networks:
+      - finbridge-network
+
+volumes:
+  finbridge-data:
+    driver: local
+
+networks:
+  finbridge-network:
+    driver: bridge
